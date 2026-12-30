@@ -20,6 +20,13 @@
   <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
+  <noscript><style>
+    .menue-knopf, .steuer { display: none !important }
+    .kopf { position: relative; margin-top: 14px; flex-wrap: wrap }
+    .start h1 { padding-top: 90px }
+    .menue { display: flex !important; position: static; flex-flow: row wrap; padding: 0 }
+    .menue .menue-kontakt { margin: 0 }
+  </style></noscript>
 </head>
 <body>
   <!-- Figuren (Scherenschnitt): w = Kleidung, h = Haut, z = Haar, s = Schatten. Farben kommen aus styles.css -->
@@ -42,7 +49,7 @@
 
   <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
-  <header class="kopf" id="top">
+  <header class="kopf">
     <a class="marke" href="#top">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f6d69"/><circle cx="20" cy="20" r="13.5" fill="#e8482c"/><circle cx="20" cy="20" r="8" fill="#f7b53f"/><circle cx="33.4" cy="6.6" r="4" fill="#fbe3b0"/></svg>
       Yoga-Universe
@@ -70,7 +77,7 @@
       <div class="bahn">
         <div class="hof" aria-hidden="true"></div>
         <div class="sonne" aria-hidden="true"></div>
-        <ol class="rad" aria-label="Der Sonnengruß in zwölf Haltungen">
+        <ol class="rad" role="list" aria-label="Der Sonnengruß in zwölf Haltungen">
           <li style="--o:-1" data-atem="aus" data-sanskrit="Pranamasana"><svg viewBox="-120 -245 240 257" aria-hidden="true"><use href="#f-gebet"/></svg><span class="vh"><b>Gebetshaltung</b> (Pranamasana), ausatmen</span></li>
           <li style="--o:0" data-atem="ein" data-sanskrit="Hasta Uttanasana"><svg viewBox="-120 -245 240 257" aria-hidden="true"><use href="#f-arme-hoch"/></svg><span class="vh"><b>Gestreckte Arme</b> (Hasta Uttanasana), einatmen</span></li>
           <li style="--o:1" data-atem="aus" data-sanskrit="Padahastasana"><svg viewBox="-120 -245 240 257" aria-hidden="true"><use href="#f-vorbeuge"/></svg><span class="vh"><b>Vorbeuge</b> (Padahastasana), ausatmen</span></li>
@@ -92,7 +99,7 @@
           <p class="haltung"><strong>Gestreckte Arme</strong> <span lang="sa-Latn">Hasta Uttanasana</span></p>
           <div class="steuer" role="group" aria-label="Sonnengruß steuern">
             <button type="button" data-zu="-1" aria-label="Vorige Haltung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
-            <button type="button" data-lauf aria-label="Sonnengruß anhalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M9 6.2v11.6L18 12Z"/></svg></button>
+            <button type="button" data-lauf aria-label="Bewegung anhalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M9 6.2v11.6L18 12Z"/></svg></button>
             <button type="button" data-zu="1" aria-label="Nächste Haltung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
           </div>
           <p class="vh" aria-live="polite" data-ansage></p>
@@ -111,10 +118,10 @@
     <section id="ueber-mich" class="ich" aria-labelledby="ich-titel">
       <div class="portraet">
         <picture>
-          <source type="image/webp" srcset="bilder/karin-560.webp 560w, bilder/karin-1024.webp 1024w" sizes="(max-width: 860px) 84vw, 44vw">
+          <source type="image/webp" srcset="bilder/karin-560.webp 560w, bilder/karin-1024.webp 1024w" sizes="(max-width: 860px) min(78vw, 448px), min(37vw, 550px)">
           <img src="bilder/karin.jpg" alt="Karin Stieglitz-Klug lächelt, um den Hals ein Tuch in Rot, Orange und Türkis" width="1024" height="1024" loading="lazy" decoding="async">
         </picture>
-        <ul class="gruesse" aria-label="Ich spreche Deutsch, Englisch und Französisch">
+        <ul class="gruesse" role="list" aria-label="Ich spreche Deutsch, Englisch und Französisch">
           <li lang="de-AT">Grüß dich</li><li lang="en">Hello</li><li lang="fr">Bonjour</li>
         </ul>
       </div>
@@ -166,7 +173,7 @@
             <circle cx="300" cy="1753" r="1400" class="t3"/>
             <use href="#f-ruhe" transform="translate(290 353) scale(1.75)"/>
           </svg>
-          <div><h3>Entspannungstraining</h3>
+          <div><h3>Entspannungs&shy;training</h3>
           <p>Progressive Muskelentspannung, Fantasiereisen und Tiefenentspannung – wirksame Methoden gegen Stress, die
             du auch zu Hause anwenden kannst.</p></div>
         </article>
@@ -217,7 +224,7 @@
         </div>
       </div>
       <!-- Kurszeiten bitte hier anpassen. Himmel je Tageszeit: morgen | abend | nacht -->
-      <ol class="woche">
+      <ol class="woche" role="list">
         <li class="himmel-abend">
           <h3>Montag</h3>
           <p class="zeit"><time>18:00</time>–<time>19:30</time> Uhr</p>

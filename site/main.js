@@ -11,6 +11,9 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menue.classList.contains('offen')) { menueSetzen(false); knopf.focus(); }
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('.kopf')) menueSetzen(false); });
+document.querySelector('.kopf').addEventListener('focusout', (e) => {
+  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) menueSetzen(false);
+});
 
 document.getElementById('jahr').textContent = new Date().getFullYear();
 
@@ -44,7 +47,7 @@ const zeigen = (ziel, ansagen) => {
   wort.textContent = ATEM[li.dataset.atem];
   name.querySelector('strong').textContent = deutsch;
   name.querySelector('span').textContent = li.dataset.sanskrit;
-  if (ansagen) ansage.textContent = `${deutsch}, ${ATEM[li.dataset.atem]}`;
+  if (ansagen) ansage.textContent = `Schritt ${jetzt + 1} von ${n}: ${deutsch}, ${ATEM[li.dataset.atem]}`;
 };
 // Die letzte und die erste Haltung sind gleich: Im Umlauf folgt auf Ausatmen direkt wieder Einatmen
 const weiter = () => zeigen(jetzt === haltungen.length - 1 ? 1 : jetzt + 1);
@@ -52,7 +55,8 @@ const takt = () => {
   clearInterval(uhr);
   if (laeuft && sichtbar && !document.hidden) uhr = setInterval(weiter, DAUER);
   start.classList.toggle('ruht', !laeuft);
-  lauf.setAttribute('aria-label', laeuft ? 'Sonnengruß anhalten' : 'Sonnengruß abspielen');
+  document.documentElement.classList.toggle('steht', !laeuft);   // hält auch Wellen und Umlauf an
+  lauf.setAttribute('aria-label', laeuft ? 'Bewegung anhalten' : 'Bewegung abspielen');
 };
 const springen = (ziel) => { laeuft = false; zeigen(ziel, true); takt(); };
 
@@ -60,6 +64,7 @@ start.querySelectorAll('[data-zu]').forEach((b) => b.addEventListener('click', (
 haltungen.forEach((li, i) => li.addEventListener('click', () => springen(i)));
 lauf.addEventListener('click', () => { laeuft = !laeuft; if (laeuft) weiter(); takt(); });
 document.addEventListener('visibilitychange', takt);
+ruhig.addEventListener('change', () => { if (ruhig.matches) { laeuft = false; takt(); } });
 new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; takt(); }).observe(start.querySelector('.bahn'));
 
 requestAnimationFrame(() => { start.dataset.atem = 'ein'; });
