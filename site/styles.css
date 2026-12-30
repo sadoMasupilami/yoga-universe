@@ -1,229 +1,287 @@
+/* Yoga-Universe
+   Farbwelt: Karins Tuch (Zinnober, Koralle, Safran, Pflaume) vor dem Petrol ihres Porträts.
+   Schrift: Anek von Ek Type, Mumbai (SIL OFL) – variable Breite, die mit dem Atem mitgeht. */
+
+@font-face {
+  font-family: "Anek";
+  src: url("fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800; font-stretch: 75% 125%; font-display: swap;
+}
+@font-face {
+  font-family: "Anek Namaste";
+  src: url("fonts/anek-namaste.woff2") format("woff2");
+  font-weight: 600; font-display: swap; unicode-range: U+0900-097F;
+}
+
 :root {
-  --night: #1b1f3b;
-  --night-2: #262b52;
-  --gold: #d9a95b;
-  --gold-soft: #f1dcb4;
-  --rose: #e8b4a6;
-  --cream: #faf6ef;
-  --paper: #ffffff;
-  --ink: #2a2a33;
-  --muted: #6b6a75;
-  --line: #e7dfd2;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --radius: 18px;
-  --max: 1120px;
-}
+  --petrol: #0e4446;
+  --petrol-tief: #08302f;
+  --teal-1: #17595a;
+  --teal-2: #226e6b;
+  --teal-3: #32847d;
+  --see: #a5cfc4;
+  --zinnober: #d93a20;
+  --koralle: #f2805a;
+  --safran: #f7b53f;
+  --safran-tief: #ea9a26;
+  --sand: #fcebc6;
+  --pflaume: #4a1838;
+  --pflaume-tief: #350e27;
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+  --haut: #f0b088; --haut-2: #cb845d; --haar: #fbdc98; --kleid: #e8432a; --kleid-2: #b02d1a;
+
+  --rand: max(5vw, 20px);
+  --R: 62vw;                      /* Radius der Sonne */
+  --u: calc(var(--R) / 800);      /* Figureneinheit: 800 u = Sonnenradius */
+  --schritt: 22deg;               /* Winkel zwischen zwei Haltungen */
+}
+@media (max-width: 760px) { :root { --R: 135vw; --schritt: 17.5deg; } }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0;
-  font-family: var(--sans);
-  color: var(--ink);
-  background: var(--cream);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+  margin: 0; background: var(--petrol); color: var(--petrol-tief);
+  font: 450 1.125rem/1.55 "Anek", "Trebuchet MS", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0 0 .5em; }
-h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
-h3 { font-size: 1.35rem; }
-p { margin: 0 0 1em; }
+h1, h2, h3 { margin: 0; font-weight: 620; font-stretch: 125%; line-height: 1; letter-spacing: -.022em; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 5vw, 4.25rem); }
+p { margin: 0 0 1.1em; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+img, svg { display: block; max-width: 100%; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+dl, dd, blockquote { margin: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+.sprite { position: absolute; }
+.nb { white-space: nowrap; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sprung { position: fixed; z-index: 30; left: 20px; top: -80px; background: var(--sand); padding: .8rem 1.2rem; border-radius: 12px; }
+.sprung:focus { top: 16px; }
 
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: .18em;
-  font-size: .78rem;
-  font-weight: 600;
-  color: var(--gold);
-  margin-bottom: .8rem;
-}
-.muted { color: var(--muted); }
+/* Figuren */
+.h { fill: var(--haut); } .h2 { fill: var(--haut-2); }
+.w { fill: var(--kleid); } .w2 { fill: var(--kleid-2); }
+.z { fill: var(--haar); } .s { fill: var(--boden, var(--safran-tief)); opacity: var(--schatten, 1); }
 
-/* Buttons */
-.btn {
-  display: inline-block;
-  padding: .85rem 1.6rem;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--night);
-  text-decoration: none;
-  font-weight: 600;
-  border: 1px solid var(--gold);
-  transition: transform .2s, background .2s, color .2s;
-}
-.btn:hover { transform: translateY(-2px); background: var(--gold-soft); }
-.btn-ghost { background: transparent; color: var(--cream); border-color: rgba(250,246,239,.5); }
-.btn-ghost:hover { background: rgba(250,246,239,.1); }
-.btn-small { padding: .5rem 1.1rem; font-size: .92rem; }
-
-/* Navigation */
-.nav {
-  position: fixed; inset: 0 0 auto 0; z-index: 10;
+/* Kopfzeile */
+.kopf {
+  position: fixed; z-index: 20; top: 14px; left: 50%; transform: translateX(-50%);
+  width: min(1240px, 100% - 28px); min-height: 60px; padding: 6px 8px 6px 14px;
   display: flex; align-items: center; justify-content: space-between;
-  padding: .9rem clamp(16px, 4vw, 48px);
-  background: rgba(27,31,59,.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--cream);
+  background: var(--petrol-tief); color: var(--sand); border-radius: 30px;
 }
-.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--serif); font-size: 1.35rem; }
-.brand-mark { width: 34px; height: 34px; color: var(--gold); }
-.menu { display: flex; align-items: center; gap: 1.8rem; }
-.menu a { text-decoration: none; font-size: .95rem; opacity: .9; }
-.menu a:hover { opacity: 1; color: var(--gold-soft); }
-.menu a.btn:hover { color: var(--night); }
-.menu-toggle { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; padding: 8px; }
-.menu-toggle span { display: block; height: 2px; background: var(--cream); margin: 7px 0; transition: transform .25s; }
-.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
-.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+.marke { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 620; font-stretch: 118%; font-size: 1.2rem; letter-spacing: -.01em; min-height: 44px; white-space: nowrap; }
+.marke svg { width: 36px; height: 36px; }
+.menue { display: flex; align-items: center; gap: .3rem; }
+.menue a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 22px; text-decoration: none; transition: background .2s; }
+.menue a:hover { background: var(--teal-1); }
+.menue .menue-kontakt { background: var(--safran); color: var(--petrol-tief); font-weight: 600; padding: 0 1.3rem; }
+.menue .menue-kontakt:hover { background: var(--sand); }
+.menue-knopf { display: none; min-height: 44px; padding: 0 1.2rem; border: 0; border-radius: 22px; background: var(--safran); color: var(--petrol-tief); font: inherit; font-weight: 600; cursor: pointer; }
 
-/* Hero */
-.hero {
-  position: relative; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: center;
-  padding: 7rem clamp(16px, 6vw, 80px) 5rem;
-  color: var(--cream);
-  background:
-    radial-gradient(ellipse at 75% 40%, rgba(232,180,166,.25), transparent 55%),
-    radial-gradient(ellipse at 20% 90%, rgba(217,169,91,.18), transparent 50%),
-    linear-gradient(160deg, var(--night) 0%, var(--night-2) 60%, #3a2f55 100%);
+/* Start: die Sonne und ihre zwölf Haltungen */
+.start { position: relative; isolation: isolate; overflow: clip; background: var(--petrol); }
+.start h1 {
+  position: relative; z-index: 2; text-align: center; color: var(--sand);
+  font-size: clamp(2.35rem, 6.1vw, 7rem); line-height: .98;
+  padding: clamp(98px, 13svh, 168px) var(--rand) clamp(10px, 2.4svh, 40px);
 }
-.stars {
-  position: absolute; inset: 0; opacity: .7;
-  background-image:
-    radial-gradient(1px 1px at 10% 20%, #fff, transparent),
-    radial-gradient(1px 1px at 30% 70%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 50% 30%, #fff, transparent),
-    radial-gradient(1px 1px at 70% 80%, #fff, transparent),
-    radial-gradient(1px 1px at 85% 15%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 92% 55%, #fff, transparent),
-    radial-gradient(1px 1px at 20% 45%, #fff, transparent),
-    radial-gradient(1px 1px at 60% 10%, #fff, transparent),
-    radial-gradient(1px 1px at 40% 90%, #fff, transparent),
-    radial-gradient(1px 1px at 5% 85%, #fff, transparent);
-  animation: twinkle 6s ease-in-out infinite alternate;
+.himmel { position: absolute; inset: 0; width: 100%; height: 62vw; overflow: visible; fill: var(--sand); z-index: 1; }
+.himmel .klein { fill: var(--koralle); }
+.himmel .nah { display: none; }
+.mond, .planet { position: absolute; z-index: 1; }
+.mond { width: clamp(56px, 8vw, 130px); right: 9%; top: clamp(110px, 17vw, 300px); fill: var(--sand); }
+.planet { width: clamp(84px, 12vw, 200px); left: 8%; top: clamp(100px, 14vw, 260px); fill: var(--koralle); }
+.planet .ring { fill: var(--safran); } .planet .schatten { fill: var(--kleid); }
+
+.bahn { position: relative; height: calc(228 * var(--u)); }
+.sonne, .hof { position: absolute; top: 100%; left: 50%; width: calc(2 * var(--R)); height: calc(2 * var(--R)); margin-left: calc(-1 * var(--R)); border-radius: 50%; }
+.sonne { background: var(--safran); }
+.hof { background: var(--teal-3); box-shadow: 0 0 0 calc(var(--h1, 56) * var(--u)) var(--teal-3), 0 0 0 calc(var(--h2, 124) * var(--u)) var(--teal-2), 0 0 0 calc(var(--h3, 200) * var(--u)) var(--teal-1); transition: transform 4.4s cubic-bezier(.45, .05, .4, 1); }
+.start[data-atem="ein"] .hof, .start[data-atem="halt"] .hof { transform: scale(1.045); }
+.start[data-atem="aus"] .hof { transform: scale(.965); }
+
+.rad li {
+  position: absolute; left: calc(50% - 120 * var(--u)); bottom: calc(-12 * var(--u));
+  width: calc(240 * var(--u)); height: calc(257 * var(--u));
+  transform-origin: 50% calc(245 * var(--u) + var(--R));
+  transform: rotate(calc(var(--o) * var(--schritt)));
+  transition: transform 1.7s cubic-bezier(.6, .02, .18, 1);
+  cursor: pointer; pointer-events: none;
 }
-@keyframes twinkle { from { opacity: .4; } to { opacity: .85; } }
-.hero-inner { position: relative; z-index: 2; max-width: 640px; }
-.hero h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); margin-bottom: 1.2rem; }
-.hero h1 em { color: var(--gold-soft); font-style: italic; }
-.lead { font-size: clamp(1.05rem, 2vw, 1.2rem); opacity: .9; max-width: 34em; margin-bottom: 2rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
-.orbit {
-  position: absolute; z-index: 1;
-  right: -12%; top: 50%; width: min(70vw, 720px); transform: translateY(-50%);
-  fill: none; stroke: rgba(241,220,180,.22); stroke-width: 1;
-  animation: spin 120s linear infinite;
+.rad li svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rad li svg use { pointer-events: auto; }
+.rad .fern { visibility: hidden; transition: none; }
+
+.licht { position: relative; z-index: 2; min-height: 25.6vw; padding: clamp(18px, 2.2vw, 40px) var(--rand) 0; text-align: center; }
+.atemwort { margin: 0; height: 1em; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1; font-weight: 640; letter-spacing: -.02em; font-stretch: 100%; transition: font-stretch 4.2s cubic-bezier(.45, .05, .4, 1); white-space: nowrap; }
+.start[data-atem="ein"] .atemwort, .start[data-atem="halt"] .atemwort { font-stretch: 125%; }
+.start[data-atem="aus"] .atemwort { font-stretch: 75%; }
+.haltung { margin: .4rem 0 .5rem; line-height: 1.3; }
+.haltung strong { font-weight: 640; } .haltung span { display: inline-block; }
+.steuer { display: flex; justify-content: center; gap: .4rem; }
+.steuer button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--safran-tief); color: var(--petrol-tief); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.steuer button:hover { background: var(--sand); }
+.steuer svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.steuer .play { fill: currentColor; display: none; }
+.start.ruht .play { display: block; } .start.ruht .pause { display: none; }
+.vorspann { max-width: 40rem; margin: clamp(1.8rem, 2.6vw, 3rem) auto 0; font-size: clamp(1.125rem, 1.45vw, 1.4rem); line-height: 1.45; }
+.vorspann strong { display: block; margin-bottom: .3rem; font-weight: 640; font-stretch: 108%; }
+.knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: clamp(1.2rem, 1.7vw, 2rem) 0 0; }
+.knopf { display: inline-flex; align-items: center; min-height: 56px; padding: 0 1.8rem; border-radius: 28px; background: var(--petrol-tief); color: var(--sand); text-decoration: none; font-weight: 600; font-stretch: 108%; border: 2px solid var(--petrol-tief); transition: background .2s, color .2s; }
+.knopf:hover { background: var(--zinnober); border-color: var(--zinnober); color: #fff; }
+.knopf-leise { background: transparent; color: var(--petrol-tief); }
+
+/* Über mich – im Inneren der Sonne */
+.ich {
+  background: var(--safran); padding: clamp(64px, 9vw, 150px) var(--rand) clamp(64px, 9vw, 140px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: center;
 }
-.orbit .planet { fill: var(--gold); stroke: none; }
-@keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+.portraet { position: relative; max-width: 640px; width: 100%; justify-self: end; padding: 7%; }
+.portraet::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--safran-tief); }
+.portraet img { position: relative; width: 100%; height: auto; border-radius: 50%; }
+.gruesse li { position: absolute; padding: .5em 1em .42em; border-radius: 1.4em; font-weight: 620; font-stretch: 115%; font-size: clamp(1rem, 1.5vw, 1.45rem); line-height: 1.1; }
+.gruesse li:nth-child(1) { left: -1%; top: 17%; background: var(--petrol); color: var(--sand); }
+.gruesse li:nth-child(2) { right: 0; top: 27%; background: var(--sand); }
+.gruesse li:nth-child(3) { left: 8%; bottom: 10%; background: var(--zinnober); color: #fff; }
+.ich-text { max-width: 36rem; }
+.ich h2 { font-size: clamp(2.1rem, 4.3vw, 3.9rem); }
+.titel { margin: 1rem 0 1.8rem; font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+.eckdaten { margin-top: 2.2rem; }
+.eckdaten div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: .8rem 0 .65rem; border-top: 2px solid var(--safran-tief); align-items: baseline; }
+.eckdaten dd { font-weight: 620; font-stretch: 112%; font-size: 1.25rem; line-height: 1.25; }
 
-/* Sections */
-.section { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 9vw, 7rem) clamp(16px, 4vw, 32px); }
-.section-head { max-width: 640px; margin-bottom: 3rem; }
+/* Angebot – vier Plakate */
+.angebot { background: var(--safran); }
+.angebot > h2 { padding: 0 var(--rand) clamp(36px, 5vw, 72px); max-width: 22ch; }
+.tafeln { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tafel { --schatten: 0; display: flex; flex-direction: column; overflow: clip; }
+.tafel:nth-child(4n+1), .tafel:nth-child(4n) { grid-column: span 7; }
+.tafel:nth-child(4n+2), .tafel:nth-child(4n+3) { grid-column: span 5; }
+.tafel > svg { width: 100%; height: clamp(300px, 33vw, 560px); }
+.tafel > div { flex: 1; padding: clamp(24px, 2.6vw, 44px) var(--rand) clamp(40px, 4.4vw, 76px); background: var(--boden); }
+.tafel h3 { font-size: clamp(1.6rem, 2.6vw, 2.9rem); margin-bottom: .9rem; hyphens: manual; }
+.tafel p { margin: 0; max-width: 34rem; }
+.hatha { background: var(--petrol); color: var(--sand); --boden: var(--petrol-tief); }
+.hatha .t1 { fill: var(--safran-tief); } .hatha .t2 { fill: var(--safran); } .hatha .t3 { fill: var(--boden); }
+.ruhe-atem { background: var(--see); --boden: var(--sand); --kleid: var(--petrol); }
+.ruhe-atem .t1 { fill: #8dc0b4; } .ruhe-atem .t2 { fill: #6eada1; } .ruhe-atem .t3 { fill: var(--zinnober); } .ruhe-atem .t4 { fill: var(--boden); }
+.nacht { background: var(--pflaume); color: var(--sand); --boden: var(--pflaume-tief); }
+.nacht .t1 { fill: var(--safran); } .nacht .t2 { fill: var(--koralle); } .nacht .t3 { fill: var(--boden); }
+.zu-zweit { background: var(--koralle); --boden: var(--safran); --kleid: var(--pflaume); --kleid-2: var(--pflaume-tief); }
+.zu-zweit .t1 { fill: var(--sand); } .zu-zweit .t2 { fill: var(--boden); } .zu-zweit .schuelerin { --kleid: var(--petrol); --haar: #7a4027; }
+.wellen { transform-origin: 300px 262px; animation: atmen 9s cubic-bezier(.45, .05, .55, .95) infinite alternate; }
+@keyframes atmen { from { transform: scale(.93); } to { transform: scale(1.07); } }
 
-/* About */
-.about { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-.photo-placeholder {
-  aspect-ratio: 4 / 5; border-radius: 200px 200px var(--radius) var(--radius);
-  background: linear-gradient(160deg, var(--rose), var(--gold-soft) 60%, var(--cream));
-  display: grid; place-items: center;
-  box-shadow: 0 30px 60px -30px rgba(27,31,59,.35);
+/* Zitat – der ganze Umlauf */
+.zitat { position: relative; background: var(--sand); display: grid; grid-template-columns: 100%; place-items: center; padding: clamp(40px, 5vw, 80px) 0 clamp(16px, 2vw, 32px); overflow: clip; --boden: var(--pflaume-tief); --haar: var(--safran-tief); }
+.zitat > * { grid-area: 1 / 1; }
+.zitat svg { width: min(920px, 100vw); overflow: visible; }
+.zitat circle { fill: var(--pflaume); }
+.umlauf { animation: umlauf 150s linear infinite; }
+@keyframes umlauf { to { transform: rotate(-360deg); } }
+.zitat blockquote { color: var(--sand); text-align: center; width: min(520px, 70vw); }
+.zitat blockquote p { font-weight: 620; font-stretch: 118%; letter-spacing: -.02em; font-size: clamp(1.3rem, 4.6vw, 2.6rem); line-height: 1.12; margin-bottom: 1rem; text-wrap: balance; }
+.zitat footer { font-size: 1rem; }
+
+/* Kurse – drei Himmel */
+.kurse { background: var(--sand); }
+.kurse-kopf { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 1.5rem 3rem; padding: clamp(24px, 4vw, 64px) var(--rand) clamp(32px, 4vw, 60px); }
+.kurse-kopf p { margin: 0 0 .7em; max-width: 34rem; }
+.kurse-kopf p:last-child { margin: 0; }
+.woche li {
+  position: relative; isolation: isolate; overflow: clip; min-height: clamp(210px, 19vw, 320px); padding: clamp(28px, 3.4vw, 56px) var(--rand);
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 3rem; align-content: center; align-items: center;
 }
-.photo-placeholder span { font-family: var(--serif); font-size: 3.5rem; color: rgba(27,31,59,.35); letter-spacing: .1em; }
-.about-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: 200px 200px var(--radius) var(--radius); box-shadow: 0 30px 60px -30px rgba(27,31,59,.35); }
-.subtitle { color: var(--muted); font-size: .95rem; letter-spacing: .04em; margin-top: -.3rem; margin-bottom: 1.5rem; }
-.facts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.facts li { border-top: 1px solid var(--line); padding-top: 1rem; }
-.facts strong { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 500; color: var(--night); }
-.facts span { font-size: .88rem; color: var(--muted); }
+.woche h3 { grid-row: 1 / 4; font-size: clamp(2.5rem, 7.4vw, 7.4rem); }
+.zeit { margin: 0; font-weight: 620; font-stretch: 112%; font-size: clamp(1.5rem, 2.5vw, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stunde { margin: .3rem 0 .4rem; font-size: 1.25rem; }
+.woche a { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.woche a:hover { text-decoration-thickness: .16em; }
+.woche li::before { content: ""; position: absolute; z-index: -2; border-radius: 50%; }
+.woche li::after { content: ""; position: absolute; z-index: -1; left: -70%; width: 240%; top: calc(100% - 3.4vw - 10px); height: 60vw; border-radius: 50%; background: var(--erde); }
+.himmel-abend { background: var(--koralle); --erde: var(--zinnober); }
+.himmel-abend::before { width: 13vw; height: 13vw; right: 5vw; bottom: -5vw; background: var(--safran); }
+.himmel-morgen { background: var(--see); --erde: var(--teal-3); }
+.himmel-morgen::before { width: 12vw; height: 12vw; right: 5.5vw; top: 14%; background: var(--safran); }
+.himmel-nacht { background: var(--pflaume); color: var(--sand); --erde: var(--pflaume-tief); }
+.himmel-nacht svg { position: absolute; z-index: -2; right: 6vw; top: 16%; width: 11vw; fill: var(--sand); }
 
-/* Offer */
-.offer { padding-top: 0; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; }
-.card {
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 2rem 1.6rem; transition: transform .25s, box-shadow .25s;
+/* Kontakt – Nacht, dann geht die Sonne unter */
+.kontakt { background: var(--petrol); color: var(--sand); padding: clamp(72px, 9vw, 150px) var(--rand) clamp(40px, 5vw, 80px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 100px); align-items: start; }
+.kontakt h2 { font-size: clamp(2.3rem, 5.6vw, 5rem); }
+.kontakt-text p { margin: 1.8rem 0 0; max-width: 32rem; font-size: clamp(1.125rem, 1.45vw, 1.4rem); line-height: 1.45; }
+.wege div { padding: 1.1rem 0; border-top: 2px solid var(--teal-2); }
+.wege div:first-child { border-top: 0; padding-top: .3rem; }
+.wege dt { color: var(--see); }
+.wege dd { font-weight: 600; font-stretch: 110%; font-size: clamp(1.25rem, 2.1vw, 1.9rem); line-height: 1.25; overflow-wrap: anywhere; }
+.wege .offen { font-weight: 450; color: #f79a79; }
+
+.fuss { --h1: 44; --h2: 96; --h3: 156; position: relative; isolation: isolate; overflow: clip; background: var(--petrol); --boden: #dd6a44; --kleid: var(--sand); }
+.fuss .bahn { height: calc(170 * var(--u)); }
+.fuss .sonne { background: var(--koralle); }
+.sitzend { position: absolute; bottom: calc(-12 * var(--u)); left: calc(50% - 120 * var(--u)); width: calc(240 * var(--u)); height: calc(137 * var(--u)); overflow: visible; }
+.fuss .licht { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding-bottom: 2rem; }
+.namaste { margin: 0; font-weight: 600; font-stretch: 112%; font-size: 1.25rem; line-height: 1.3; }
+.namaste span { display: block; font: 600 clamp(2.6rem, 5vw, 4.8rem)/1.3 "Anek Namaste", sans-serif; }
+.fuss-zeile { display: grid; grid-template-columns: 1fr minmax(0, 1.4fr) 1fr; gap: 1.5rem; align-items: end; text-align: left; font-size: 1rem; }
+.fuss-zeile p { margin: 0; }
+.impressum { justify-self: center; }
+.impressum summary { cursor: pointer; min-height: 44px; display: flex; align-items: end; justify-content: center; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+.impressum summary::-webkit-details-marker { display: none; }
+.impressum p { margin-top: .8rem; }
+.fuss-ende { text-align: right; } .fuss-ende a { display: inline-flex; align-items: end; min-height: 44px; font-weight: 600; }
+
+/* Sehr breite Bildschirme */
+@media (min-width: 1800px) { html { font-size: 112.5%; } }
+@media (min-width: 2300px) { html { font-size: 131.25%; } }
+
+/* Schmale Bildschirme */
+@media (max-width: 1180px) {
+  .himmel .weit.klein { display: none; }
+  .woche li { grid-template-columns: minmax(0, 1fr); padding-block: 36px 60px; }
+  .woche h3 { grid-row: auto; margin-bottom: .8rem; }
+  .fuss-zeile { padding-inline: 3vw; }
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(27,31,59,.3); }
-.card p { color: var(--muted); font-size: .97rem; margin: 0; }
-.icon { width: 52px; height: 52px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; margin-bottom: 1.2rem; }
-.icon svg { width: 30px; height: 30px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-
-/* Quote */
-.quote {
-  background: var(--night); color: var(--cream); text-align: center;
-  padding: clamp(4rem, 9vw, 6rem) 16px;
+@media (max-width: 980px) {
+  .tafel:nth-child(n) { grid-column: 1 / -1; }
+  .tafel > svg { height: clamp(290px, 62vw, 520px); }
+  .tafel h3 { font-size: clamp(1.7rem, 6.6vw, 2.75rem); }
 }
-.quote blockquote { margin: 0 auto; max-width: 760px; }
-.quote p { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 3.5vw, 2.3rem); line-height: 1.35; }
-.quote cite { font-style: normal; letter-spacing: .18em; text-transform: uppercase; font-size: .78rem; color: var(--gold); }
-
-/* Courses */
-.schedule { display: grid; gap: .8rem; }
-.slot {
-  display: grid; grid-template-columns: 160px 160px 1fr; align-items: center; gap: 1rem;
-  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.6rem;
+@media (max-width: 860px) {
+  .ich { grid-template-columns: minmax(0, 1fr); }
+  .portraet { justify-self: center; max-width: 520px; }
+  .kurse-kopf, .kontakt { grid-template-columns: minmax(0, 1fr); }
 }
-.day { font-family: var(--serif); font-size: 1.25rem; color: var(--night); }
-.time { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
-.note { margin-top: 1.4rem; font-size: .9rem; color: var(--muted); }
-
-/* Contact */
-.contact { padding-top: 0; }
-.contact-inner {
-  background: linear-gradient(150deg, var(--night), #3a2f55);
-  color: var(--cream); border-radius: calc(var(--radius) * 1.5);
-  padding: clamp(2.5rem, 6vw, 4.5rem);
-  text-align: center;
+@media (max-width: 760px) {
+  .menue-knopf { display: block; }
+  .menue { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 10px; background: var(--petrol-tief); border-radius: 26px; }
+  .menue.offen { display: flex; }
+  .menue a { min-height: 56px; font-size: 1.25rem; }
+  .menue .menue-kontakt { justify-content: center; margin-top: 6px; border-radius: 28px; }
+  .start h1 { padding-top: clamp(142px, 18svh, 164px); }
+  .himmel { height: 420px; }
+  .himmel .weit { display: none; } .himmel .nah { display: inline; }
+  .mond { right: 8%; top: 88px; width: 42px; } .planet { left: 7%; top: 84px; width: 78px; }
+  .haltung span { display: block; }
+  .woche h3 { font-size: clamp(2.4rem, 12.5vw, 5rem); }
+  .himmel-abend::before { width: 38vw; height: 38vw; right: -4vw; bottom: -10vw; }
+  .himmel-morgen::before { width: 26vw; height: 26vw; right: 5vw; top: 42%; }
+  .himmel-nacht svg { width: 24vw; right: 6vw; top: 42%; }
+  .fuss-zeile { grid-template-columns: 1fr 1fr; padding-inline: 0; }
+  .impressum { grid-row: 1; grid-column: 1 / -1; justify-self: stretch; }
 }
-.contact-inner > p { max-width: 520px; margin: 0 auto 2rem; opacity: .9; }
-.contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 0; }
-.contact-list div { background: rgba(250,246,239,.07); border: 1px solid rgba(250,246,239,.15); border-radius: 14px; padding: 1.2rem; }
-.contact-list dt { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: .3rem; }
-.contact-list dd { margin: 0; overflow-wrap: anywhere; }
-.contact-list a { color: var(--cream); }
 
-/* Footer */
-.footer { border-top: 1px solid var(--line); padding: 2.5rem clamp(16px, 4vw, 32px) 1.5rem; font-size: .92rem; color: var(--muted); }
-.footer-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; align-items: flex-start; }
-.footer strong { color: var(--night); font-family: var(--serif); font-size: 1.1rem; font-weight: 500; }
-.impressum summary { cursor: pointer; color: var(--night); }
-.impressum p { margin-top: .8rem; max-width: 380px; }
-.to-top { text-decoration: none; color: var(--night); }
-.copy { text-align: center; margin: 2rem 0 0; font-size: .82rem; }
-
-/* Responsive */
-@media (max-width: 820px) {
-  .menu-toggle { display: block; }
-  .menu {
-    position: absolute; top: 100%; left: 0; right: 0;
-    flex-direction: column; gap: 0; align-items: stretch;
-    background: var(--night); padding: 0 16px;
-    max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s ease;
+/* Gestirne gehen beim Scrollen auf, wo der Browser es kann */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .woche li::before, .himmel-nacht svg { animation: aufgehen linear both; animation-timeline: view(); animation-range: entry 10% cover 48%; }
+    .woche .himmel-abend::before { animation-name: untergehen; }
+    @keyframes aufgehen { from { transform: translateY(110%); } }
+    @keyframes untergehen { from { transform: translateY(-70%); } }
   }
-  .menu.open { max-height: 320px; padding: .5rem 16px 1.2rem; }
-  .menu a { padding: .8rem 0; border-bottom: 1px solid rgba(250,246,239,.1); }
-  .menu a.btn { margin-top: .8rem; text-align: center; border-bottom: 0; }
-  .about { grid-template-columns: 1fr; }
-  .about-photo { max-width: 260px; margin: 0 auto; width: 100%; }
-  .about-photo img {
-    aspect-ratio: 1; object-position: 50% 50%; border-radius: 50%;
-    box-shadow: 0 0 0 6px var(--cream), 0 0 0 7px var(--gold), 0 24px 48px -24px rgba(27,31,59,.4);
-  }
-  .about-text { text-align: center; }
-  .facts { gap: .6rem; }
-  .facts strong { font-size: 1.7rem; }
-  .facts span { font-size: .8rem; line-height: 1.4; display: block; }
-  .orbit { right: -40%; width: 110vw; opacity: .6; }
-  .slot { grid-template-columns: 1fr; gap: .2rem; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .stars, .orbit { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
